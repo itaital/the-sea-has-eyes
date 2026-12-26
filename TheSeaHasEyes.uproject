@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "",
+	"Category": "",
+	"Description": "The Sea Has Eyes - first playable encounter (greybox).",
+	"Modules": [
+		{
+			"Name": "TheSeaHasEyes",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
