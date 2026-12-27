@@ -255,7 +255,7 @@ void ASeaEncounterDirector::Tick(float DeltaSeconds)
 			static_cast<unsigned long long>(Sim->Fingerprint()), bMatches ? TEXT("MATCHES the recording") : TEXT("DOES NOT match the recording"));
 		if (bExitWhenReplayEnds)
 		{
-			FPlatformMisc::RequestExitWithStatus(false, bMatches ? 0 : 1);
+			FPlatformMisc::RequestExitWithStatus(false, static_cast<uint8>(bMatches ? 0 : 1));
 		}
 	}
 	UpdatePresentation(Clock.Alpha());

@@ -1,13 +1,39 @@
-# Standalone build output
+# ---- Standalone MSVC build (build.cmd / build.ps1) ----
 /Build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.bmp
+
+# Local recordings saved with P/F5 (the committed proof is Recordings/winning_run.seareplay)
 Recordings/last_run.seareplay
 
-# Unreal generated
+# ---- Unreal Engine generated ----
 /Binaries/
 /DerivedDataCache/
 /Intermediate/
 /Saved/
-/.vs/
+/Plugins/*/Binaries/
+/Plugins/*/Intermediate/
 *.sln
+*.suo
+*.sdf
 *.VC.db
+*.VC.opendb
 *.opendb
+.vsconfig
+
+# ---- IDEs / OS ----
+/.vs/
+/.vscode/
+/.idea/
+Thumbs.db
+.DS_Store
+
+# ---- Secrets (never commit) ----
+.env
+*.pem
+*.key

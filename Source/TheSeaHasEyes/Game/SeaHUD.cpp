@@ -38,7 +38,7 @@ void ASeaHUD::DrawHUD()
 		{
 			Lines.emplace_back("REPLAY");
 		}
-		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.7f), 8.0f, 8.0f, 720.0f, 12.0f + Lines.size() * 18.0f);
+		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.7f), 8.0f, 8.0f, 720.0f, 12.0f + static_cast<float>(Lines.size()) * 18.0f);
 		for (int32 Index = 0; Index < static_cast<int32>(Lines.size()); ++Index)
 		{
 			DrawText(UTF8_TO_TCHAR(Lines[Index].c_str()), FLinearColor(0.55f, 0.9f, 0.55f), 14.0f, 12.0f + Index * 18.0f, Small);

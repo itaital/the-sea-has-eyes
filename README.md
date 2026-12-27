@@ -9,6 +9,10 @@ This repository contains **one encounter only**: a lantern room, one wheel, one 
 buoy, one ferry, three reef gates and something in the water. No campaign, inventory, accounts or
 online services.
 
+**Continuing on a machine with Unreal Engine?** Read [docs/HANDOFF.md](docs/HANDOFF.md). It covers
+architecture, ranked risks, editor steps and acceptance checks. A paste-ready agent prompt is in
+[docs/CODEX_PROMPT.md](docs/CODEX_PROMPT.md).
+
 | Layer | Where | Status |
 |---|---|---|
 | Fixed-step simulation (all rules) | `Source/TheSeaHasEyes/Sim/` | Built and tested here (MSVC 19.52, `/W4 /WX`) |
@@ -146,6 +150,8 @@ Toolchain: Visual Studio 18 Professional, MSVC 19.52.37029 x64. Windows; no Unre
   recorded. Space landed at step 30, i.e. 0.5 s after the restart, and the recorder was cleared on restart.
 - The portable simulation also compiles with UnrealBuildTool-like flags: no exceptions
   (`_HAS_EXCEPTIONS=0`), no RTTI, C++17 and C++20, and as a single unity translation unit.
+- The full test suite, including the bit-exact replay of the recorded win, also passes when compiled
+  with `/fp:fast`, `/fp:fast /arch:AVX2`, `/fp:precise /arch:AVX2` and `/O1`.
 
 Screenshots from the greybox (all produced by replays):
 [signal](docs/img/greybox_signal.png) · [warning](docs/img/greybox_warning.png) ·
